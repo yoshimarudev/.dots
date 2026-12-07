@@ -41,7 +41,7 @@ cmd-shift-r = 'move-node-to-workspace --focus-follows-window 6'
 cmd-shift-i = 'move-node-to-workspace --focus-follows-window 7'
 cmd-shift-q = 'close'
 
-cmd-k = 'exec-and-forget open -na Ghostty --args --title=file-search --window-width=110 --window-height=30 --quit-after-last-window-closed=true -e /Users/Team/.dots/myScripts/file-search'
+cmd-k = 'exec-and-forget /Users/Team/.dots/myScripts/file-search'
 
 [[on-window-detected]]
 if.app-id = 'com.apple.systempreferences'

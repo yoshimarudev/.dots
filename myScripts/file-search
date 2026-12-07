@@ -2,6 +2,22 @@
 # fzf file picker (macOS take on wofi-file), launched in a floating Ghostty by AeroSpace cmd-k.
 # enter: open with default app   ctrl-p: open in Preview (a folder opens every image/pdf inside)   tab: multi-select
 export PATH=/opt/homebrew/bin:$PATH
+
+# no --pick: open this script in a floating Ghostty, centred on the focused monitor
+if [ "$1" != --pick ]; then
+  # shortcut: popup size hardcoded in points (110x30 cells, ~953x773 on the LG, ~998x806 on the HP), re-measure if the font changes
+  W=975 H=790
+  # Ghostty positions relative to the top-left of the monitor the window opens on
+  pos=$(osascript -l JavaScript -e "ObjC.import('AppKit'); const want='$(aerospace list-monitors --focused --format '%{monitor-name}')';
+    const s=\$.NSScreen.screens; let f=s.objectAtIndex(0).frame;
+    for (let i=0;i<s.count;i++) if (ObjC.unwrap(s.objectAtIndex(i).localizedName)===want) f=s.objectAtIndex(i).frame;
+    Math.round((f.size.width-$W)/2)+' '+Math.round((f.size.height-$H)/2)")
+  open -na Ghostty --args --title=file-search --window-width=110 --window-height=30 \
+    --window-position-x="${pos% *}" --window-position-y="${pos#* }" \
+    --quit-after-last-window-closed=true -e "$0" --pick
+  exit
+fi
+
 cd ~ || exit 1
 
 out=$(fd --exclude Library --exclude node_modules --exclude .Trash . |
