@@ -52,3 +52,7 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.screenshot.launcher'
 run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
