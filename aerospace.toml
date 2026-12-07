@@ -1,7 +1,7 @@
 config-version = 2
 start-at-login = true
 auto-reload-config = true
-persistent-workspaces = ['1', '2', '3', '4', '5', '7']
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7']
 
 # focus changes don't move the mouse otherwise
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
@@ -56,3 +56,13 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.finder'
 run = 'layout floating'
+
+# matches the yabai spaces: 1-5 on the LG, 6 (cmd-r) and 7 (cmd-i) on the HP
+[workspace-to-monitor-force-assignment]
+1 = 'LG'
+2 = 'LG'
+3 = 'LG'
+4 = 'LG'
+5 = 'LG'
+6 = 'HP'
+7 = 'HP'
