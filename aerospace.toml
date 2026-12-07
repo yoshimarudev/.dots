@@ -3,6 +3,9 @@ start-at-login = true
 auto-reload-config = true
 persistent-workspaces = ['1', '2', '3', '4', '5', '7']
 
+# focus changes don't move the mouse otherwise
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
 gaps.inner.horizontal = 8
 gaps.inner.vertical = 8
 gaps.outer.left = 8
@@ -43,21 +46,9 @@ if.app-id = 'com.apple.calculator'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.finder'
-run = 'layout floating'
-
-[[on-window-detected]]
 if.app-id = 'com.apple.ScreenContinuity' # iPhone Mirroring
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.Preview'
-run = 'layout floating'
-
-[[on-window-detected]]
 if.app-id = 'com.apple.screenshot.launcher'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-id = 'com.apple.QuickTimePlayerX'
 run = 'layout floating'
