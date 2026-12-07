@@ -55,6 +55,7 @@ npm "pure-prompt"
 
 # --- window manager (missing from `brew leaves`, added by hand) ---
 cask "nikitabobko/tap/aerospace"
+brew "felixkratz/formulae/borders"
 brew "asmvik/formulae/yabai"
 brew "asmvik/formulae/skhd"
 

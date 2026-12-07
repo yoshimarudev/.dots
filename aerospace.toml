@@ -6,6 +6,10 @@ persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7']
 # focus changes don't move the mouse otherwise
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# focused-window border, shown only when the workspace has 2+ windows
+after-startup-command = ['exec-and-forget /opt/homebrew/bin/borders active_color=0x00000000 inactive_color=0x00000000 width=4.0']
+on-focus-changed = ['exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace focused --count)" -gt 1 ] && /opt/homebrew/bin/borders active_color=0xffe1e3e4 || /opt/homebrew/bin/borders active_color=0x00000000']
+
 gaps.inner.horizontal = 8
 gaps.inner.vertical = 8
 gaps.outer.left = 4
@@ -27,15 +31,15 @@ cmd-e = 'workspace 5'
 cmd-i = 'workspace 7'
 cmd-r = 'workspace 6'
 
-cmd-shift-f = 'move-node-to-workspace 1'
-cmd-shift-u = 'move-node-to-workspace 2'
-cmd-shift-p = 'move-node-to-workspace 3'
-cmd-shift-n = 'move-node-to-workspace 4'
-cmd-shift-e = 'move-node-to-workspace 5'
+cmd-shift-f = 'move-node-to-workspace --focus-follows-window 1'
+cmd-shift-u = 'move-node-to-workspace --focus-follows-window 2'
+cmd-shift-p = 'move-node-to-workspace --focus-follows-window 3'
+cmd-shift-n = 'move-node-to-workspace --focus-follows-window 4'
+cmd-shift-e = 'move-node-to-workspace --focus-follows-window 5'
 
 cmd-shift-t = 'layout floating tiling'
-cmd-shift-r = 'move-node-to-workspace 6'
-cmd-shift-i = 'move-node-to-workspace 7'
+cmd-shift-r = 'move-node-to-workspace --focus-follows-window 6'
+cmd-shift-i = 'move-node-to-workspace --focus-follows-window 7'
 cmd-shift-q = 'close'
 
 [[on-window-detected]]
