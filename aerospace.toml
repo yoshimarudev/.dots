@@ -20,7 +20,6 @@ gaps.outer.right = 4
 [mode.main.binding]
 cmd-h = 'focus left'
 cmd-j = 'focus down'
-cmd-k = 'focus up'
 cmd-l = 'focus right'
 
 cmd-f = 'workspace 1'
