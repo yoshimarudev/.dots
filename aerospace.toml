@@ -25,7 +25,7 @@ cmd-p = 'workspace 3'
 cmd-n = 'workspace 4'
 cmd-e = 'workspace 5'
 cmd-i = 'workspace 7'
-cmd-r = 'focus-monitor --wrap-around next'
+cmd-r = 'workspace 6'
 
 cmd-shift-f = 'move-node-to-workspace 1'
 cmd-shift-u = 'move-node-to-workspace 2'
