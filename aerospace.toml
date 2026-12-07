@@ -66,3 +66,7 @@ run = 'layout floating'
 5 = 'LG'
 6 = 'HP'
 7 = 'HP'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = 'move-node-to-workspace 7'
