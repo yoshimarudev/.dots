@@ -34,7 +34,8 @@ cmd-shift-n = 'move-node-to-workspace 4'
 cmd-shift-e = 'move-node-to-workspace 5'
 
 cmd-shift-t = 'layout floating tiling'
-cmd-shift-r = 'layout horizontal vertical'
+cmd-shift-r = 'move-node-to-workspace 6'
+cmd-shift-i = 'move-node-to-workspace 7'
 cmd-shift-q = 'close'
 
 [[on-window-detected]]
