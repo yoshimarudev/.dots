@@ -1,6 +1,7 @@
 #!/bin/bash
 # fzf file picker (macOS take on wofi-file), launched in a floating Ghostty by AeroSpace cmd-k.
-# enter: open with default app   ctrl-p: open in Preview (a folder opens every image/pdf inside)   tab: multi-select
+# enter: open with default app   ctrl-p: open in Preview (a folder opens every image/pdf inside)
+# tab: complete the query to the highlighted path (fd already ends folders with /)   shift-tab: multi-select
 export PATH=/opt/homebrew/bin:$PATH
 
 # no --pick: open this script in a floating Ghostty, centred on the focused monitor
@@ -21,7 +22,8 @@ fi
 cd ~ || exit 1
 
 out=$(fd --exclude Library --exclude node_modules --exclude .Trash . |
-  fzf --multi --expect=ctrl-p --prompt='files> ' --header='enter open · ctrl-p preview · tab select' \
+  fzf --layout=reverse --multi --expect=ctrl-p --prompt='files> ' --header='enter open · ctrl-p preview · tab complete · shift-tab select' \
+    --bind='tab:replace-query' \
     --preview='[ -d {} ] && ls -1 {} || file -b {}')
 
 key=$(head -1 <<<"$out")
