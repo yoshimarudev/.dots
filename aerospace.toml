@@ -1,0 +1,63 @@
+config-version = 2
+start-at-login = true
+auto-reload-config = true
+persistent-workspaces = ['1', '2', '3', '4', '5', '7']
+
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+gaps.outer.left = 8
+gaps.outer.bottom = 8
+gaps.outer.top = 8
+gaps.outer.right = 8
+
+[mode.main.binding]
+cmd-h = 'focus left'
+cmd-j = 'focus down'
+cmd-k = 'focus up'
+cmd-l = 'focus right'
+
+cmd-f = 'workspace 1'
+cmd-u = 'workspace 2'
+cmd-p = 'workspace 3'
+cmd-n = 'workspace 4'
+cmd-e = 'workspace 5'
+cmd-i = 'workspace 7'
+cmd-r = 'focus-monitor --wrap-around next'
+
+cmd-shift-f = 'move-node-to-workspace 1'
+cmd-shift-u = 'move-node-to-workspace 2'
+cmd-shift-p = 'move-node-to-workspace 3'
+cmd-shift-n = 'move-node-to-workspace 4'
+cmd-shift-e = 'move-node-to-workspace 5'
+
+cmd-shift-t = 'layout floating tiling'
+cmd-shift-r = 'layout horizontal vertical'
+cmd-shift-q = 'close'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ScreenContinuity' # iPhone Mirroring
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.screenshot.launcher'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.QuickTimePlayerX'
+run = 'layout floating'

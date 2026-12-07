@@ -54,6 +54,7 @@ npm "eas-cli"
 npm "pure-prompt"
 
 # --- window manager (missing from `brew leaves`, added by hand) ---
+cask "nikitabobko/tap/aerospace"
 brew "asmvik/formulae/yabai"
 brew "asmvik/formulae/skhd"
 
