@@ -1,0 +1,23 @@
+#!/bin/bash
+# fzf file picker (macOS take on wofi-file), launched in a floating Ghostty by AeroSpace cmd-k.
+# enter: open with default app   ctrl-p: open in Preview (a folder opens every image/pdf inside)   tab: multi-select
+export PATH=/opt/homebrew/bin:$PATH
+cd ~ || exit 1
+
+out=$(fd --exclude Library --exclude node_modules --exclude .Trash . |
+  fzf --multi --expect=ctrl-p --prompt='files> ' --header='enter open · ctrl-p preview · tab select' \
+    --preview='[ -d {} ] && ls -1 {} || file -b {}')
+
+key=$(head -1 <<<"$out")
+sel=$(tail -n +2 <<<"$out")
+[ -z "$sel" ] && exit 0
+
+while IFS= read -r f; do
+  if [ "$key" != ctrl-p ]; then
+    open "$f"
+  elif [ -d "$f" ]; then
+    fd -d1 -t f -e png -e jpg -e jpeg -e gif -e heic -e webp -e tiff -e pdf . "$f" -0 | xargs -0 open -a Preview
+  else
+    open -a Preview "$f"
+  fi
+done <<<"$sel"

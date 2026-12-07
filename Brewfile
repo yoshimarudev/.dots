@@ -57,6 +57,7 @@ npm "pure-prompt"
 cask "nikitabobko/tap/aerospace"
 brew "felixkratz/formulae/borders"
 cask "cursorcerer"
+brew "fd"
 brew "asmvik/formulae/yabai"
 brew "asmvik/formulae/skhd"
 
